@@ -200,7 +200,7 @@ class Imager < Formula
     # -----------------------------
     # Configure files
     # -----------------------------
-    src_dir = buildpath/"imager-src-nov26"
+    src_dir = buildpath/
     # return unless adminsrc_dir.directory?
 
     # Dir.chdir(adminsrc_dir) do
@@ -212,7 +212,6 @@ class Imager < Formula
     # Build & install
     # -----------------------------
     system "bash", "-c", <<~EOS
-      cd #{src_dir} &&
       export gagsrcdir="#{src_dir}" &&
       source admin/gildas-env.sh -o openmp &&
       make -C admin -j1 &&          # ← ou la cible exacte trouvée par le grep
