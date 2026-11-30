@@ -242,7 +242,6 @@ class Imager < Formula
     # Installation des wrappers imager et viewer
     install_wrapper("imager")
     install_wrapper("viewer")
-    install_wrapper("class")
 
     # DEBUG
     # List of installed files
