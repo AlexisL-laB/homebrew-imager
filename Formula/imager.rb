@@ -200,7 +200,7 @@ class Imager < Formula
     # -----------------------------
     # Configure files
     # -----------------------------
-    src_dir = buildpath/
+    src_dir = buildpath
     # return unless adminsrc_dir.directory?
 
     # Dir.chdir(adminsrc_dir) do
