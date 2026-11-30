@@ -141,7 +141,7 @@ class Imager < Formula
 
   #####################
   # TO UPDATE #########
-  sha256 "46e50c46c9b7b5e991cf08171ea8fcd4234b81054412ddfe0b155c74700edcaa"
+  sha256 "952a23eb5d42aa12e1b66aa4dfd2cc2fb3273bf7a5a677e0d0269b8b5b8a80ce"
   #####################
 
   license "MIT" # TODO: Update licence ; BSD-3-Clause ? MIT ?
