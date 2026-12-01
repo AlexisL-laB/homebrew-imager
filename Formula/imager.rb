@@ -215,7 +215,7 @@ class Imager < Formula
       cd #{src_dir} &&
       export gagsrcdir="#{src_dir}" &&
       source admin/gildas-env.sh -o openmp &&
-      make -j10 &&
+      make -j1 &&
       make install
     EOS
 
