@@ -243,6 +243,7 @@ class Imager < Formula
     install_wrapper("imager")
     install_wrapper("viewer")
     install_wrapper("greg")
+    install_wrapper("astro")
 
     # DEBUG
     # List of installed files
