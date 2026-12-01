@@ -3,7 +3,7 @@
 export GAG_GAG="${HOME}/.gag"
 export GAG_ROOT_DIR="@PREFIX@/lib/imager"
 export GAG_PATH="${GAG_ROOT_DIR}/etc"
-export GAG_EXEC_SYSTEM="@ARCH@-@OSNAME@-gfortran"
+export GAG_EXEC_SYSTEM="@ARCH@-@OSNAME@-gfortran-openmp"
 if [ -z "\$PYTHONPATH" ]; then
   PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python"
 else
