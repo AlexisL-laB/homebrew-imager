@@ -1,7 +1,7 @@
 #!/bin/sh -e
 
 export GAG_GAG="${HOME}/.gag"
-export GAG_ROOT_DIR="@PREFIX@/libexec/imager-exe-nov26"
+export GAG_ROOT_DIR="@PREFIX@/libexec/imager"
 export GAG_PATH="${GAG_ROOT_DIR}/etc"
 export GAG_EXEC_SYSTEM="@GAG_EXEC_SYSTEM@"
 
