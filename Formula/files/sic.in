@@ -1,14 +1,18 @@
 #!/bin/sh -e
 
 export GAG_GAG="${HOME}/.gag"
-export GAG_ROOT_DIR="@PREFIX@/lib/imager"
+export GAG_ROOT_DIR="@PREFIX@/libexec/imager-exe-nov26"
 export GAG_PATH="${GAG_ROOT_DIR}/etc"
-export GAG_EXEC_SYSTEM="@ARCH@-@OSNAME@-gfortran-openmp"
+export GAG_EXEC_SYSTEM="@GAG_EXEC_SYSTEM@"
+
 if [ -z "\$PYTHONPATH" ]; then
-  PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python"
+PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python"
 else
-  PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python:${PYTHONPATH}"
+PYTHONPATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/python:${PYTHONPATH}"
 fi
 export PYTHONPATH
-export DYLD_LIBRARY_PATH=${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/lib/
-exec ${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/bin/sic ${*}
+
+export DYLD_LIBRARY_PATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/lib/"
+export LD_LIBRARY_PATH="${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/lib/"
+
+exec "${GAG_ROOT_DIR}/${GAG_EXEC_SYSTEM}/bin/sic" "$@"
