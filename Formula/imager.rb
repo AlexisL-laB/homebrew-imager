@@ -73,9 +73,10 @@ class Imager < Formula
 
     # Vérifications
     odie "No matching build directory found in #{mypath}" if matches.empty?
-    odie "Multiple matching build directories found: #{matches.map(&:basename)}" if matches.size > 1
 
-    built_dir = matches.first
+    # Si les deux variantes existent (ex: ancien build sans openmp + build -o openmp),
+    # préférer la variante openmp qui correspond au build actuel
+    built_dir = matches.find { |d| d.basename.to_s.end_with?("-#{fortran}-openmp") } || matches.first
     # ohai "Detected build system: #{built_dir.basename}"
 
     # Retourne arch-basename-fortran
