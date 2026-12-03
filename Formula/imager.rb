@@ -105,9 +105,8 @@ class Imager < Formula
     # return, for example, x86_64-ubuntu24.04-gfortran
 
     content = File.read(in_file)
-                  .gsub("@PREFIX@/lib/imager", gag_root_dir.to_s)
-                  .gsub("@ARCH@-@OSNAME@-gfortran", gag_exec_system)
-                  .gsub("DYLD_", "LD_")
+                  .gsub("@PREFIX@/libexec/imager", gag_root_dir.to_s)
+                  .gsub("@GAG_EXEC_SYSTEM@", gag_exec_system)
 
     wrapper = buildpath/"#{name}.wrapper"
     wrapper.write content
