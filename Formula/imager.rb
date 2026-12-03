@@ -46,7 +46,7 @@ class Imager < Formula
   end
 
   # Check the full build architecture directory structure
-  # output: arch-name-fortran (ex: x86_64-ubuntu24.04-gfortran)
+  # output: arch-name-fortran[-openmp] (ex: x86_64-ubuntu24.04-gfortran-openmp)
   def detect_build_system(mypath, arch = nil, fortran = nil)
     # Valeurs par défaut si non précisées
     arch ||= Hardware::CPU.arm? ? "arm64" : "x86_64"
@@ -64,9 +64,11 @@ class Imager < Formula
     systems = mypath.children.select(&:directory?)
 
     # Filtrer par architecture et compilateur
+    # Accepte les suffixes "-gfortran" et "-gfortran-openmp" (build avec -o openmp)
     matches = systems.select do |d|
       name = d.basename.to_s
-      name.start_with?("#{arch}-") && name.end_with?("-#{fortran}")
+      name.start_with?("#{arch}-") &&
+        (name.end_with?("-#{fortran}") || name.end_with?("-#{fortran}-openmp"))
     end
 
     # Vérifications
