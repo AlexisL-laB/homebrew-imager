@@ -167,7 +167,7 @@ class Imager < Formula
   depends_on "cfitsio" # Manipulation de fichiers FITS
   depends_on "fftw" # Transformés de Fourier discrètes
   depends_on "gdk-pixbuf" # Chargement et manipulation d'images pour gtk2
-  depends_on "gtk+3" # Interface graphique GTK2
+  depends_on "gtk+3-x11" # Interface graphique GTK2
   depends_on "harfbuzz" # Rendu de polices vectorielles
   depends_on "libpng" # Manipulation de fichiers png
 
@@ -216,6 +216,7 @@ class Imager < Formula
     system "bash", "-c", <<~EOS
       cd #{src_dir} &&
       export gagsrcdir="#{src_dir}" &&
+      export PKG_CONFIG_PATH="#{Formula["gtk3-x11"].opt_lib}/pkgconfig:${PKG_CONFIG_PATH:-}" &&
       source admin/gildas-env.sh -o openmp &&
       make -j10 &&
       make install
