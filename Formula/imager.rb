@@ -167,7 +167,7 @@ class Imager < Formula
   depends_on "cfitsio" # Manipulation de fichiers FITS
   depends_on "fftw" # Transformés de Fourier discrètes
   depends_on "gdk-pixbuf" # Chargement et manipulation d'images pour gtk2
-  depends_on "gtk+3-x11" # Interface graphique GTK2
+  depends_on "gtk3_x11" # Interface graphique GTK2
   depends_on "harfbuzz" # Rendu de polices vectorielles
   depends_on "libpng" # Manipulation de fichiers png
 
