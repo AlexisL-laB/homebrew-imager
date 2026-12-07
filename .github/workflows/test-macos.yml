@@ -1,0 +1,22 @@
+name: Test macOS
+on: [push, workflow_dispatch]
+
+jobs:
+  install-and-test:
+    runs-on: macos-15          # arm64 
+    steps:
+      - name: Install gtk3-x11 alone 
+        run: brew install --build-from-source alexisl-lab/imager/gtk3-x11
+
+      - name: Verify backend
+        run: |
+          PKG_CONFIG_PATH="$(brew --prefix)/opt/gtk3-x11/lib/pkgconfig" \
+            pkg-config --variable=targets gtk+-3.0
+
+      - name: Install imager 
+        run: brew install --build-from-source alexisl-lab/imager/imager
+
+      - name: Smoke tests
+        run: |
+          imager -v
+          echo 'dev ima w' | greg -nw || true    
