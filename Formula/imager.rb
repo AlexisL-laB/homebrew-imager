@@ -216,7 +216,7 @@ class Imager < Formula
     system "bash", "-c", <<~EOS
       cd #{src_dir} &&
       export gagsrcdir="#{src_dir}" &&
-      export PKG_CONFIG_PATH="#{Formula["gtk3-x11"].opt_lib}/pkgconfig:${PKG_CONFIG_PATH:-}" &&
+      export PKG_CONFIG_PATH="#{Formula["gtk3_x11"].opt_lib}/pkgconfig:${PKG_CONFIG_PATH:-}" &&
       source admin/gildas-env.sh -o openmp &&
       make -j10 &&
       make install
