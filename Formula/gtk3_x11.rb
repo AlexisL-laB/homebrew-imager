@@ -22,6 +22,7 @@ class Gtk3X11 < Formula
   depends_on "pkgconf" => [:build, :test]
 
   depends_on "at-spi2-core"
+  depends_on "cairo"
   depends_on "fribidi"
   depends_on "gdk-pixbuf"
   depends_on "glib"
